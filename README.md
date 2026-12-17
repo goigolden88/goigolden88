@@ -4,11 +4,11 @@
 
 Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки без меня: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Моё участие — три вещи: ставлю задачи, принимаю решения, нажимаю «слить».
 
-| 8 приложений | 230+ слитых PR агентов | ≈ 2 $ и 12 минут | 219 решений |
+| 9 приложений | 360+ слитых PR агентов | ≈ 4 $ | 234 решения |
 |:---:|:---:|:---:|:---:|
-| на конвейере, два — с сервером | за шесть недель, с 01.10.2026 | обычная задача по медиане | каждая развилка записана с «почему так» |
+| на конвейере, два — с сервером | с 01.10.2026 | обычная задача по медиане | каждая развилка записана с «почему так» |
 
-<sub>Цифры на 13.11.2026. Доллары — не счёт, а оценка объёма работы: <a href="#откуда-доллары">откуда они</a>.</sub>
+<sub>Цифры на 17.12.2026. Доллары — не счёт, а оценка объёма работы: <a href="#откуда-доллары">откуда они</a>.</sub>
 
 ```mermaid
 flowchart LR
@@ -37,15 +37,33 @@ flowchart LR
 <p align="center">
   <img src="img/fishki-trainer-calc.png" alt="«Фишки»: калькулятор шансов на компьютере, гамма «Клуб»" width="720">
 </p>
-<p align="center"><sub>«Фишки»: стол против ботов на телефоне и компьютере, префлоп-чарты и калькулятор тренажёра, итог вечера с историей раздач (данные выдуманные). Снимки делает сам агент — они приходят в отчёте каждого PR «Фишек». Подробнее — <a href="https://github.com/goigolden88/Magic_Fishki#readme">README «Фишек»</a>.</sub></p>
+<p align="center">
+  <img src="img/fishki-constructor-5boards.png" alt="«Фишки»: своя игра из конструктора — пять бордов" height="400">
+  &nbsp;&nbsp;
+  <img src="img/fishki-bomb-pot.png" alt="«Фишки»: бомб-пот на два борда" height="400">
+  &nbsp;&nbsp;
+  <img src="img/fishki-tournament-break.png" alt="«Фишки»: турнир, перерыв по расписанию" height="400">
+</p>
+<p align="center"><sub>«Фишки»: стол против ботов на телефоне и компьютере, префлоп-чарты и калькулятор тренажёра, итог вечера с историей раздач; своя игра из конструктора на пять бордов, бомб-пот, перерыв турнира по расписанию (данные выдуманные). Снимки делает сам агент — они приходят в отчёте каждого PR «Фишек». Подробнее — <a href="https://github.com/goigolden88/Magic_Fishki#readme">README «Фишек»</a>.</sub></p>
+
+<p align="center">
+  <img src="img/torgsin-room.png" alt="ТоргСин: лента споров комнаты" height="400">
+  &nbsp;
+  <img src="img/torgsin-pool.png" alt="ТоргСин: событие-пул, вероятность по ставкам" height="400">
+  &nbsp;
+  <img src="img/torgsin-bet.png" alt="ТоргСин: пари один на один со встречным кэфом" height="400">
+  &nbsp;
+  <img src="img/torgsin-settle.png" alt="ТоргСин: расчёт «кто кому», перевод в два шага" height="400">
+</p>
+<p align="center"><sub>ТоргСин: лента споров комнаты, пул с вероятностью по ставкам, пари один на один со встречным, «Расчёт» — кто кому сколько (данные выдуманные). Кадры из рекламного ролика, который агент снимает сценарием одной командой.</sub></p>
 
 | Проект | Что это | Чем интересен |
 |---|---|---|
-| **Фишки** · [код](https://github.com/goigolden88/Magic_Fishki) · [открыть](https://goigolden88.github.io/Magic_Fishki/) | онлайн-покер с друзьями и учёт покерных вечеров: комната по ссылке, каждый на своём телефоне | первый проект целиком агентами, от пустого репо. Холдем, омаха, шорт-дек, турниры; боты шести стилей, которые подстраиваются под соперника; статистика и HUD, журнал раздач с выгрузкой, тренажёр (калькулятор шансов и префлоп-чарты), казино, три гаммы облика, синхронизация между устройствами, версия для компьютера. Сервер — Cloudflare Workers, 850+ тестов |
-| **ТоргСин** · [код](https://github.com/goigolden88/Torg_Sin) · [открыть](https://goigolden88.github.io/Torg_Sin/) | споры и ставки с друзьями «как Polymarket, только свой», без денег | каркас с сервером — за день; дальше этап за этапом: общий пул с коэффициентами, пари один на один, гарант, апелляция и суд присяжных жребием. Денежные правила проверены на злоупотребления до кода |
+| **Фишки** · [код](https://github.com/goigolden88/Magic_Fishki) · [открыть](https://goigolden88.github.io/Magic_Fishki/) | онлайн-покер с друзьями и учёт покерных вечеров: комната по ссылке, каждый на своём телефоне | первый проект целиком агентами, от пустого репо. Холдем, омаха, шорт-дек, турниры; боты шести стилей, которые подстраиваются под соперника; статистика и HUD, журнал раздач с выгрузкой, тренажёр (калькулятор шансов и префлоп-чарты), казино, три гаммы облика, синхронизация между устройствами, версия для компьютера. **Конструктор своих игр** — число карт, колода, круги торгов, до пяти бордов, лимит, бомб-пот, готовые Омаха-6, Big O, Куршевель — 11 задач цепочкой за два дня; турнир с перерывом по расписанию, аддоном и сделкой. Сервер — Cloudflare Workers |
+| **ТоргСин** · [код](https://github.com/goigolden88/Torg_Sin) · [открыть](https://goigolden88.github.io/Torg_Sin/) | споры и ставки с друзьями «как Polymarket, только свой», без денег | каркас с сервером — за день; дальше этап за этапом: общий пул с коэффициентами, пари один на один, гарант, апелляция и суд присяжных жребием, «Расчёт» с минимумом переводов, торг, лот и «Выбор» (голосование вкладами), комната на очки, резервные копии комнат, новый облик со «Сводкой» дел. Денежные правила проверены на злоупотребления до кода; 1200+ тестов |
 | **Семья local-first приложений:** [Делу Время](https://github.com/goigolden88/DeluVremya), [Дневники](https://github.com/goigolden88/Dnevniki), [Трапеза](https://github.com/goigolden88/Trapeza), [Злотые](https://github.com/goigolden88/Zloty), [Авто](https://github.com/goigolden88/Avto), [Тотальный Учёт](https://github.com/goigolden88/TotalUchet) | время, обслуживание и здоровье, еда, финансы, машина, сводка всего на одном экране | работают без сервера и сети (PWA), данные — на телефоне. Общее ядро [FamilyCore](https://github.com/goigolden88/FamilyCore): синхронизация через GitHub, новые версии ядра расходятся по приложениям сами; демо-режим без регистрации |
 
-В работе: мини-игры «Потехе час» — рулетка, блэкджек и две игры своего замысла.
+В работе: мини-игры [«Потехе час»](https://github.com/goigolden88/PoteheChas) ([открыть](https://goigolden88.github.io/PoteheChas/)) — монетка, блэкджек и рулетка с анимацией готовы, дальше «Кладоискатель» своего замысла.
 
 **Стек приложений:** Vite, React, TypeScript (strict), IndexedDB, Vitest, GitHub Pages, Cloudflare Workers (Durable Objects, SQLite).
 
@@ -89,8 +107,12 @@ flowchart LR
 | 22–28.10 | онлайн-покер в «Фишках»: комната по ссылке, карты на телефонах, турниры, омаха и шорт-дек, стол против ботов | 35 / 35 | 88 | 101 |
 | 29.10–04.11 | «Фишки»: история раздач, боты со стилями игры, шансы при ва-банке и в казино; новый проект ТоргСин — каркас с сервером за день и общий пул ставок | 48 / 48 | 73 | 69 (без ТоргСина) |
 | 05–11.11 | «Фишки»: версия для компьютера, журнал раздач с выгрузкой, статистика, HUD, заметки об игроках; ТоргСин: пари с коэффициентом, апелляция и суд | 34 / 33 | 111 | 140 |
+| 12–18.11 | «Фишки»: новый облик (гаммы, шрифты, лица карт), страддл и мак, тренажёр с чартами, HUD и отчёт сессии, синхронизация, свои игры с открытыми картами и хай/лоу | 68 / 68 | 123 | 289 |
+| 19–25.11 | ТоргСин: расчёт «кто кому», резерв сервера, темп комнаты, торг, лот и «Выбор» | 25 / 24 | 128 | 127 |
+| 26.11–08.12 | переезд конвейера на новый аккаунт Claude по аварийному плану; до него — «Жизнь комнаты» ТоргСина | ≈ 15 / — | — | — |
+| 09–15.12 | ТоргСин: новый облик экранов; «Фишки»: первые задачи конструктора своих игр | 6 / 6 | 217 | 51 |
 
-Задачи растут вместе с проектами: в последней неделе 21 задача из 34 — крупные, отсюда больше ходов и долларов при том же числе PR. Медиана по классам за четыре недели (161 прогон): простая — 0,84 $, обычная — 2,04 $, крупная — 4,11 $; ревью — 0,63 $.
+Задачи растут вместе с проектами: обычная по медиане подорожала с 2,04 $ до 4,01 $, крупная — с 4,11 $ до 6,42 $ (18.11–15.12); ревью — по-прежнему 0,63 $.
 
 <a name="откуда-доллары"></a>
 > **Откуда доллары.** Конвейер работает по подписке Claude, отдельного счёта за задачу нет. Доллары — оценка самого Claude Code: после каждого прогона он считает, сколько стоили бы потраченные токены по ценам API (`total_cost_usd`), и конвейер пишет это в «Замер прогона» вместе с ходами и минутами. Это мера объёма работы — по ней сравниваются задачи, модели и недели.
@@ -104,6 +126,9 @@ flowchart LR
 - **Пять дыр в денежных правилах — до первой строчки кода.** Перед этапом расчётов ТоргСина правила проверили на злоупотребления: отмена задним числом, «бесплатный выход» из спора и ещё три. Закрыты решениями до того, как агент начал писать расчёт.
 - **«Проверь на телефоне» — оговорка, а не проверка.** Консультант нашёл дефекты, прошедшие ревью с этой фразой. Теперь в «Фишках» и ТоргСине исполнитель сам снимает экраны на нескольких ширинах и кладёт их в отчёт PR.
 - **Одни тренировки вносятся в два приложения.** Консультант заметил, что «Дневники» и «Делу Время» просят одно и то же, и показал, где связь между ними уже решена, но не сделана.
+- **Переезд на другой аккаунт — по инструкции.** Конвейер переехал на новый аккаунт Claude по собственному аварийному плану: задачи по расписанию заведены заново, первая же пачка — спецификатор, исполнитель и ревьюер — отработала в бою.
+- **Рекламный ролик — тоже код.** Ролик ТоргСина (73 секунды, вертикальный) агент снял сценарием: настоящие экраны на выдуманной комнате через Chromium, склейка и подписи — `ffmpeg`; после правок интерфейса ролик переснимается одной командой.
+- **Отзывы друзей — прямо в задачи.** Кнопка «Сообщить об ошибке или идее» в приложениях → Cloudflare Worker → задача в приватном репо, с версией сборки и устройством, — сессия разбирает её как любую другую.
 - **Старт сессии — скрипт вместо ручной починки.** Консультант посчитал, что каждая облачная сессия тратила ходы на починку клонов, — теперь это делает `start.sh` одним вызовом.
 
 ## Беру заказы
@@ -118,14 +143,14 @@ flowchart LR
 
 I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle on its own: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. My part is three things: set tasks, make decisions, press "merge".
 
-**Numbers (Nov 13, 2026):** 8 apps on the pipeline, two of them with a server · 230+ merged agent PRs in six weeks · a regular task is about $2 and 12 minutes by median · 219 recorded decisions, each with its "why".
+**Numbers (Dec 17, 2026):** 9 apps on the pipeline, two of them with a server · 360+ merged agent PRs since Oct 1 · a regular task is about $4 by median · 234 recorded decisions, each with its "why".
 
 > **Where the dollars come from.** The pipeline runs on a Claude subscription, so there is no per-task bill. The dollars are Claude Code's own estimate: after each run it reports what the tokens would cost at API prices (`total_cost_usd`), and the pipeline logs it with turns and minutes. It is a measure of work, used to compare tasks, models and weeks.
 
 **Built by the pipeline**
 
-- **[Fishki](https://github.com/goigolden88/Magic_Fishki)** ([open](https://goigolden88.github.io/Magic_Fishki/)) — online poker with friends and poker-night bookkeeping, built entirely by agents from an empty repo: rooms by link, Hold'em, Omaha, short deck, tournaments, bots in six playing styles that adapt to opponents, stats and HUD, hand log export, a desktop layout. Server on Cloudflare Workers, 850+ tests. Screenshots above are taken by the agent itself and arrive in its PR reports.
-- **[TorgSin](https://github.com/goigolden88/Torg_Sin)** ([open](https://goigolden88.github.io/Torg_Sin/)) — friendly bets "like Polymarket, but your own", no real money: pooled events with odds, one-on-one bets, a guarantor, appeals and a jury drawn by lot. The skeleton with a server took one day.
+- **[Fishki](https://github.com/goigolden88/Magic_Fishki)** ([open](https://goigolden88.github.io/Magic_Fishki/)) — online poker with friends and poker-night bookkeeping, built entirely by agents from an empty repo: rooms by link, Hold'em, Omaha, short deck, tournaments, bots in six playing styles that adapt to opponents, stats and HUD, hand log export, a desktop layout, a builder for your own poker variants (cards, deck, betting rounds, up to five boards, bomb pots — 11 tasks chained in two days), tournaments with scheduled breaks, add-ons and chop deals. Server on Cloudflare Workers. Screenshots above are taken by the agent itself and arrive in its PR reports.
+- **[TorgSin](https://github.com/goigolden88/Torg_Sin)** ([open](https://goigolden88.github.io/Torg_Sin/)) — friendly bets "like Polymarket, but your own", no real money: pooled events with odds, one-on-one bets, a guarantor, appeals and a jury drawn by lot, settlement with the fewest transfers, auctions and money-weighted group choices, a new design. The skeleton with a server took one day; the promo video is shot by the agent from a script with one command.
 - **A family of local-first PWAs** (time, journals, food, finance, car log, dashboard) on a shared core, [FamilyCore](https://github.com/goigolden88/FamilyCore): no server, data stays on the phone, sync through GitHub, core updates reach every app automatically.
 
 **Agents:** specifier (turns a request into a task with testable acceptance criteria) · executor (code, tests, PR with screenshots where set up; task class sets model, effort and turn limit) · reviewer ("merge" / "don't merge" with reasons and manual checks) · resolver (merge conflicts) · weekly retro (reviews every run, fixes agent instructions; each fix is checked first by a separate "judge" agent) · weekly analyst (proposes tasks) · monthly consultant (up to five process changes, each with evidence and cost).
@@ -143,6 +168,10 @@ I build and run **Shtab**, a pipeline of Claude agents that runs the development
 | Oct 22–28 | online poker: rooms by link, cards on phones, tournaments, Omaha and short deck, bots | 35 / 35 | 88 | 101 |
 | Oct 29 – Nov 4 | poker: hand history, bots with playing styles, all-in odds; a new betting app — skeleton with a server in a day, pooled events | 48 / 48 | 73 | 69 (excluding the new app) |
 | Nov 5–11 | poker: desktop layout, hand log export, stats, HUD, player notes; betting app: bets with odds, appeals and jury | 34 / 33 | 111 | 140 |
+| Nov 12–18 | poker: new look, straddle and muck, trainer charts, session report, sync, hi/lo variants | 68 / 68 | 123 | 289 |
+| Nov 19–25 | betting app: settlement, server backups, room pace, auctions and group choices | 25 / 24 | 128 | 127 |
+| Nov 26 – Dec 8 | the pipeline moved to a new Claude account following its own disaster plan | ≈ 15 / — | — | — |
+| Dec 9–15 | betting app: new screens; poker: first variant-builder tasks | 6 / 6 | 217 | 51 |
 
 **What retro, analyst and consultant found:** 72 permission denials in week one dropped to 0–3 a week after the retro rewrote the executor's instructions · 8 runs without a PR traced to one space in a YAML expression — the retro added `actionlint` and proved it red on the old bug · tasks were bigger than their estimates two weeks running — the specifier now checks estimates against the last merged PR on the same files, and misses fell from 9 of 35 to 2 of 30 · the analyst found that a fast double tap saved a finance entry twice; the fix later moved into the shared core · five loopholes in the betting app's money rules were found and closed before any settlement code was written · the consultant noticed that "check on your phone" in reviews was a caveat, not a check — in the two largest apps the executor now attaches screenshots at several widths to its PRs.
 
