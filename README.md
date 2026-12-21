@@ -4,11 +4,11 @@
 
 Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки без меня: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Моё участие — три вещи: ставлю задачи, принимаю решения, нажимаю «слить».
 
-| 9 приложений | 360+ слитых PR агентов | ≈ 4 $ | 234 решения |
+| 9 приложений и бот | 390+ слитых PR агентов | ≈ 4 $ | 243 решения |
 |:---:|:---:|:---:|:---:|
 | на конвейере, два — с сервером | с 01.10.2026 | обычная задача по медиане | каждая развилка записана с «почему так» |
 
-<sub>Цифры на 17.12.2026. Доллары — не счёт, а оценка объёма работы: <a href="#откуда-доллары">откуда они</a>.</sub>
+<sub>Цифры на 21.12.2026. Доллары — не счёт, а оценка объёма работы: <a href="#откуда-доллары">откуда они</a>.</sub>
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,16 @@ flowchart LR
 | **ТоргСин** · [код](https://github.com/goigolden88/Torg_Sin) · [открыть](https://goigolden88.github.io/Torg_Sin/) | споры и ставки с друзьями «как Polymarket, только свой», без денег | каркас с сервером — за день; дальше этап за этапом: общий пул с коэффициентами, пари один на один, гарант, апелляция и суд присяжных жребием, «Расчёт» с минимумом переводов, торг, лот и «Выбор» (голосование вкладами), комната на очки, резервные копии комнат, новый облик со «Сводкой» дел. Денежные правила проверены на злоупотребления до кода; 1200+ тестов |
 | **Семья local-first приложений:** [Делу Время](https://github.com/goigolden88/DeluVremya), [Дневники](https://github.com/goigolden88/Dnevniki), [Трапеза](https://github.com/goigolden88/Trapeza), [Злотые](https://github.com/goigolden88/Zloty), [Авто](https://github.com/goigolden88/Avto), [Тотальный Учёт](https://github.com/goigolden88/TotalUchet) | время, обслуживание и здоровье, еда, финансы, машина, сводка всего на одном экране | работают без сервера и сети (PWA), данные — на телефоне. Общее ядро [FamilyCore](https://github.com/goigolden88/FamilyCore): синхронизация через GitHub, новые версии ядра расходятся по приложениям сами; демо-режим без регистрации |
 
-В работе: мини-игры [«Потехе час»](https://github.com/goigolden88/PoteheChas) ([открыть](https://goigolden88.github.io/PoteheChas/)) — монетка, блэкджек и рулетка с анимацией готовы, дальше «Кладоискатель» своего замысла.
+<p align="center">
+  <img src="img/potehe-treasure.png" alt="«Потехе час»: «Кладоискатель» посреди партии" height="400">
+  &nbsp;
+  <img src="img/potehe-roulette.png" alt="«Потехе час»: рулетка, колесо крупным планом" height="400">
+  &nbsp;
+  <img src="img/potehe-stats.png" alt="«Потехе час»: «Статистика» — кошелёк по дням и игры" height="400">
+</p>
+<p align="center"><sub>«Потехе час»: «Кладоискатель» посреди партии, рулетка, «Статистика» по дням (данные выдуманные).</sub></p>
+
+В работе: мини-игры [«Потехе час»](https://github.com/goigolden88/PoteheChas) ([открыть](https://goigolden88.github.io/PoteheChas/)) — монетка, блэкджек, рулетка с колесом в псевдо-3D и «Кладоискатель» своего замысла («сапёр на максималках»: клады островами, мины, решатель проверяет, что карта проходима без угадывания), раздел «Статистика» по дням — 19 PR агентов за неделю; сейчас идут «Катись, фишка» (раннер на холсте с весом фишки и бонусами) и «Уровень дня» — одна карта у всех друзей и строка «Поделиться». Личный Telegram-бот **КлоТ** с Claude по API на Cloudflare Workers: беседа с кешем подсказки, лимиты расхода в день и месяц, ответ по ходу; долгая память — в приватном git-репо, который читает и «Штаб».
 
 **Стек приложений:** Vite, React, TypeScript (strict), IndexedDB, Vitest, GitHub Pages, Cloudflare Workers (Durable Objects, SQLite).
 
@@ -143,7 +152,7 @@ flowchart LR
 
 I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle on its own: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. My part is three things: set tasks, make decisions, press "merge".
 
-**Numbers (Dec 17, 2026):** 9 apps on the pipeline, two of them with a server · 360+ merged agent PRs since Oct 1 · a regular task is about $4 by median · 234 recorded decisions, each with its "why".
+**Numbers (Dec 21, 2026):** 9 apps and a bot on the pipeline, two apps with a server · 390+ merged agent PRs since Oct 1 · a regular task is about $4 by median · 243 recorded decisions, each with its "why".
 
 > **Where the dollars come from.** The pipeline runs on a Claude subscription, so there is no per-task bill. The dollars are Claude Code's own estimate: after each run it reports what the tokens would cost at API prices (`total_cost_usd`), and the pipeline logs it with turns and minutes. It is a measure of work, used to compare tasks, models and weeks.
 
@@ -152,6 +161,8 @@ I build and run **Shtab**, a pipeline of Claude agents that runs the development
 - **[Fishki](https://github.com/goigolden88/Magic_Fishki)** ([open](https://goigolden88.github.io/Magic_Fishki/)) — online poker with friends and poker-night bookkeeping, built entirely by agents from an empty repo: rooms by link, Hold'em, Omaha, short deck, tournaments, bots in six playing styles that adapt to opponents, stats and HUD, hand log export, a desktop layout, a builder for your own poker variants (cards, deck, betting rounds, up to five boards, bomb pots — 11 tasks chained in two days), tournaments with scheduled breaks, add-ons and chop deals. Server on Cloudflare Workers. Screenshots above are taken by the agent itself and arrive in its PR reports.
 - **[TorgSin](https://github.com/goigolden88/Torg_Sin)** ([open](https://goigolden88.github.io/Torg_Sin/)) — friendly bets "like Polymarket, but your own", no real money: pooled events with odds, one-on-one bets, a guarantor, appeals and a jury drawn by lot, settlement with the fewest transfers, auctions and money-weighted group choices, a new design. The skeleton with a server took one day; the promo video is shot by the agent from a script with one command.
 - **A family of local-first PWAs** (time, journals, food, finance, car log, dashboard) on a shared core, [FamilyCore](https://github.com/goigolden88/FamilyCore): no server, data stays on the phone, sync through GitHub, core updates reach every app automatically.
+- **[Potehe Chas](https://github.com/goigolden88/PoteheChas)** ([open](https://goigolden88.github.io/PoteheChas/)) — mini-games: coin flip, blackjack, roulette with a pseudo-3D wheel and "Treasure Hunter", an original minesweeper-like game whose maps a solver checks to be winnable without guessing; in progress — "Roll, chip!", a canvas runner where the chip grows heavier, and a shared "level of the day".
+- **KloT** — a personal Telegram bot on the Claude API (Cloudflare Workers, Durable Objects): prompt caching, daily and monthly spend limits, streamed drafts; long-term memory in a private git repo that the pipeline can read too.
 
 **Agents:** specifier (turns a request into a task with testable acceptance criteria) · executor (code, tests, PR with screenshots where set up; task class sets model, effort and turn limit) · reviewer ("merge" / "don't merge" with reasons and manual checks) · resolver (merge conflicts) · weekly retro (reviews every run, fixes agent instructions; each fix is checked first by a separate "judge" agent) · weekly analyst (proposes tasks) · monthly consultant (up to five process changes, each with evidence and cost).
 
