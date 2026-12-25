@@ -2,7 +2,7 @@
 
 [English version](#ai-agent-pipeline-that-runs-software-development) · [Что построено](#что-построено-конвейером) · [Как устроен](#как-устроен-штаб) · [На чём держится доверие](#на-чём-держится-доверие) · [Цифры по неделям](#работа-конвейера-по-неделям) · [Беру заказы](#беру-заказы)
 
-Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Коммерческого опыта разработки у меня нет, код я не читаю — правильность доказывается поведением: тестами, прогоном в браузере, проверкой другим агентом и приёмкой. Правило одно: **чем выше цена ошибки, тем меньше автономии у агента**.
+Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Коммерческого опыта разработки у меня нет, код не читаю — правильность доказывается поведением: тестами, прогоном в браузере, проверкой другим агентом и приёмкой. Правило одно: **чем выше цена ошибки, тем меньше автономии у агента**.
 
 | 9 приложений и бот | 600+ слитых PR агентов | ≈ 2,7 $ | 256 решений |
 |:---:|:---:|:---:|:---:|
@@ -108,16 +108,16 @@ flowchart LR
 - **Ретро** — раз в неделю: сводка всех прогонов, ошибки агентов, правки их инструкций. Каждую правку сначала проверяет отдельный агент-«судья» без доводов автора.
 - **Аналитик** — раз в неделю читает код и документы приложений и предлагает задачи; решает человек.
 - **Консультант** — раз в месяц смотрит на всё сразу и предлагает до пяти изменений, у каждого доказательство (файл и строка) и цена.
-- **Приёмщик** — раз в неделю проходит слитое как пользователь, в браузере на собранном приложении; раз в месяц — аудит одного приложения по кругу. Подтверждённое заводит задачами.
+- **Приёмщик** — раз в неделю проходит слитое как пользователь, в браузере; раз в месяц — аудит одного приложения по кругу. Подтверждённое заводит задачами.
 
 **Что держит это в рамках**
 
 - **Очередь** — задача «после #N» стартует сама, когда #N слита; суточный предел PR на всё.
-- **«Стоп всё»** — одна метка останавливает очереди всех репозиториев; проверена вживую.
+- **«Стоп всё»** — одна метка останавливает очереди всех репозиториев; проверена вживую
 - **Важность проверок** — ревьюер пишет, что проверить руками, и делит на критическое, важное и мелкое; нижнюю границу ставит скрипт по путям файлов (данные, счёт денег — критическое), модель её не занизит.
 - **Сводка дня** — в Telegram: что слито, что ждёт меня, расход; срочное — раз в два часа.
 - **Замер каждого прогона** — ходы, минуты и оценка в долларах; перед пачкой задач — прикидка, влезет ли она в лимиты подписки.
-- **Решения до кода** — развилки записываются с причинами; облик выбирается на живых макетах.
+- **Решения до кода** — развилки записываются с причинами; облик — на макетах
 - **Резерв** — копия репозиториев и задач, аварийный план на потерю аккаунта или сервиса, инструкция переноса на другую нейросеть.
 - **Вход с телефона** — сообщение боту в Telegram → Cloudflare Worker → задача во входящих; конвейер ведётся из облачной сессии.
 
@@ -163,7 +163,7 @@ flowchart LR
 
 ## Что находили ретро, аналитик и консультант
 
-- **72 отказа в правах за первую неделю → 0.** Исполнитель упирался в запреты на команды. Ретро переписало инструкцию — отчёт PR файлом, список разрешённых команд в промпте; дальше отказов 0–3 на неделю, в рекордную — 8 на 125 прогонов.
+- **72 отказа в правах за первую неделю → 0.** Исполнитель упирался в запреты на команды. Ретро переписало инструкцию; дальше отказов 0–3 на неделю, в рекордную — 8 на 125 прогонов.
 - **Задачи оказывались больше своей оценки — две недели подряд, в четырёх проектах.** Спецификатор теперь сверяет «Оценку» со слитым PR по тем же файлам: промахов стало 2 из 30 вместо 9 из 35.
 - **Двойной тап удваивал капитал.** Аналитик нашёл в «Злотых»: быстрый двойной тап по «Сохранить» записывал операцию дважды. Исправлено в тот же день; позже защита переехала в общее ядро.
 - **Пять дыр в денежных правилах — до первой строчки кода.** Перед расчётами ТоргСина правила проверили на злоупотребления: отмена задним числом, «бесплатный выход» из спора и ещё три.
@@ -180,23 +180,33 @@ flowchart LR
 
 # AI agent pipeline that runs software development
 
-I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle on its own: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. My part is three things: set tasks, make decisions, press "merge".
+I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. I have no commercial development background and I don't read the code, so correctness has to be shown by behaviour: tests, a browser run, a second agent's check and acceptance testing. One rule sits above the rest: **the more a mistake would cost, the less autonomy the agent gets**.
 
-**Numbers (Dec 21, 2026):** 9 apps and a bot on the pipeline, two apps with a server · 390+ merged agent PRs since Oct 1 · a regular task is about $4 by median · 243 recorded decisions, each with its "why".
+**Numbers (Dec 25, 2026):** 9 apps and a bot on the pipeline, two apps with a server · 600+ merged agent PRs since Oct 1 · a large task is about $2.7 by median · 256 recorded decisions, each with its "why".
 
 > **Where the dollars come from.** The pipeline runs on a Claude subscription, so there is no per-task bill. The dollars are Claude Code's own estimate: after each run it reports what the tokens would cost at API prices (`total_cost_usd`), and the pipeline logs it with turns and minutes. It is a measure of work, used to compare tasks, models and weeks.
 
 **Built by the pipeline**
 
-- **[Fishki](https://github.com/goigolden88/Magic_Fishki)** ([open](https://goigolden88.github.io/Magic_Fishki/)) — online poker with friends and poker-night bookkeeping, built entirely by agents from an empty repo: rooms by link, Hold'em, Omaha, short deck, tournaments, bots in six playing styles that adapt to opponents, stats and HUD, hand log export, a desktop layout, a builder for your own poker variants (cards, deck, betting rounds, up to five boards, bomb pots — 11 tasks chained in two days), tournaments with scheduled breaks, add-ons and chop deals. Server on Cloudflare Workers. Screenshots above are taken by the agent itself and arrive in its PR reports.
-- **[TorgSin](https://github.com/goigolden88/Torg_Sin)** ([open](https://goigolden88.github.io/Torg_Sin/)) — friendly bets "like Polymarket, but your own", no real money: pooled events with odds, one-on-one bets, a guarantor, appeals and a jury drawn by lot, settlement with the fewest transfers, auctions and money-weighted group choices, a new design. The skeleton with a server took one day; the promo video is shot by the agent from a script with one command.
-- **A family of local-first PWAs** (time, journals, food, finance, car log, dashboard) on a shared core, [FamilyCore](https://github.com/goigolden88/FamilyCore): no server, data stays on the phone, sync through GitHub, core updates reach every app automatically.
-- **[Potehe Chas](https://github.com/goigolden88/PoteheChas)** ([open](https://goigolden88.github.io/PoteheChas/)) — mini-games: coin flip, blackjack, roulette with a pseudo-3D wheel and "Treasure Hunter", an original minesweeper-like game whose maps a solver checks to be winnable without guessing; in progress — "Roll, chip!", a canvas runner where the chip grows heavier, and a shared "level of the day".
-- **KloT** — a personal Telegram bot on the Claude API (Cloudflare Workers, Durable Objects): prompt caching, daily and monthly spend limits, streamed drafts; long-term memory in a private git repo that the pipeline can read too.
+- **[Fishki](https://github.com/goigolden88/Magic_Fishki)** ([open](https://goigolden88.github.io/Magic_Fishki/)) — online poker with friends and poker-night bookkeeping, built entirely by agents from an empty repo: rooms by link, Hold'em, Omaha, short deck, tournaments, bots in six playing styles that adapt to opponents, stats and HUD, a desktop layout. A builder for your own variants: cards, deck, betting rounds, up to five boards, bomb pots, discards and draws, stud, lowball, with Razz and 2-7 Triple Draw ready-made. Mixed-game evenings (HORSE, 8-game) and a tournament clock. Server on Cloudflare Workers. Screenshots above are taken by the agent itself.
+- **[TorgSin](https://github.com/goigolden88/Torg_Sin)** ([open](https://goigolden88.github.io/Torg_Sin/)) — friendly bets "like Polymarket, but your own", no real money: pooled events with odds, one-on-one bets, a guarantor, appeals and a jury drawn by lot, settlement with the fewest transfers, auctions and money-weighted group choices, seasons with winners. The skeleton with a server took one day.
+- **A family of local-first PWAs** (time, journals, food, finance, car log, dashboard) on a shared core, [FamilyCore](https://github.com/goigolden88/FamilyCore): no server, data stays on the phone, sync through GitHub. New in December: "Line", one timeline with every app's upcoming plans and past weeks; "Ask AI", which packs your data for a period and a question into one text for any AI model (the app itself sends nothing anywhere); "Recently deleted" with restore; "Back" no longer wipes a half-filled form; splitting a receipt between friends; reminders through [Zvonok](https://github.com/goigolden88/Zvonok), my own push server that sends an empty push and never sees texts or data.
+- **[Potehe Chas](https://github.com/goigolden88/PoteheChas)** ([open](https://goigolden88.github.io/PoteheChas/)) — mini-games: roulette, blackjack, coin flip, "Treasure Hunter" (an original minesweeper-like game whose maps a solver checks to be winnable without guessing), a canvas runner and a shared "level of the day".
+- **KloT** — a personal Telegram bot on the Claude API (Cloudflare Workers): memory by topic in a private git repo, web search, skills with buttons, daily and monthly spend limits.
+- **In progress:** "Headline", where an app's main screen opens with one large sentence (done in the core, apps are queued). **Ideas only, no code yet:** a board game, a cat simulator, a map of cats.
 
-**Agents:** specifier (turns a request into a task with testable acceptance criteria) · executor (code, tests, PR with screenshots where set up; task class sets model, effort and turn limit) · reviewer ("merge" / "don't merge" with reasons and manual checks) · resolver (merge conflicts) · weekly retro (reviews every run, fixes agent instructions; each fix is checked first by a separate "judge" agent) · weekly analyst (proposes tasks) · monthly consultant (up to five process changes, each with evidence and cost).
+**Agents:** specifier (turns a request into a task with testable acceptance criteria) · executor (code, tests, PR with screenshots where set up; task class sets model, effort and turn limit) · reviewer ("merge" / "don't merge" with reasons and manual checks) · resolver (merge conflicts) · weekly retro (reviews every run, fixes agent instructions; each fix is checked first by a separate "judge" agent) · weekly analyst (proposes tasks) · monthly consultant (up to five process changes, each with evidence and cost) · acceptance tester (once a week walks through what was merged as a user, in a browser; once a month audits one app).
 
-**Guardrails:** a queue where the next task starts when the previous one is merged, daily PR limits and a stop switch · every run measured in turns, minutes and dollars, with a budget estimate before each batch · decisions made and written down before code · monthly backups, a disaster plan and a guide for moving the pipeline to another AI model · tasks from the phone via a Telegram bot and a Cloudflare Worker.
+**Guardrails:** a queue where the next task starts when the previous one is merged, with a daily PR limit · a "stop everything" label that halts the queues of all repos, tested live · manual checks ranked critical / important / minor, where a script sets the floor by file paths (data and money are critical) and the model cannot lower it · a daily summary in Telegram · every run measured in turns, minutes and dollars, with a budget estimate before each batch · decisions written down before code · backups, a disaster plan and a guide for moving the pipeline to another AI model.
+
+**Why this can be trusted**
+
+- **A second agent checks important changes.** Changes to the shared core, sync and data are checked before merge by an agent that has not seen the author's reasoning. On the "Headline" screen the author's tests were green and the check found ten defects; all fixed and re-checked. A filter that keeps personal text out of a shared summary file let through 14 test words out of 14. Sync fixes had two devices drifting apart and a "restore" that doubled money. All caught before merge.
+- **Acceptance testing as a user.** A trial run on one app found that "Back" in the middle of typing silently wiped the form, and the same held in all six apps, 94 forms; the fix is merged in the core and the apps are catching up. The first full run found silent sync: an entry is not sent if the connection returns within a minute, which no test had seen. Fixed in the poker app the same day, in progress in the family core. In the calculations of three apps it found no errors: the sums were recomputed separately and matched.
+- **Audit.** On Dec 23 agents went through the seven family repos and reported about 90 issues; in two days 89 tasks were closed and 107 PRs merged. Right after that, an edit that could overwrite another record was found in the finance app; the fix is first in the queue.
+- **Data and money are not left to automation.** Today I merge every PR. Auto-merge is planned to be narrow (texts, looks, new tests, docs) and never for data, money, the core, servers or the pipeline itself. For now it runs as a "shadow": in each verdict a script says whether it would have merged. On past PRs that was 1 of 190, so it is too early to switch it on.
+
+**What is missing or weak:** auto-merge, a dispatcher for small leftovers and per-task model selection are planned, not built. The acceptance tester cannot see a real phone, an iPhone, notifications or live sync; I check those. The second-agent check on top of the regular review is started by a session for important changes, not for every PR. Nobody reads the code by eye; over time it may start to drag. The retro watches for that, but there is no guarantee.
 
 **Week by week** (from retro reports; $ = executor `total_cost_usd`):
 
@@ -213,8 +223,11 @@ I build and run **Shtab**, a pipeline of Claude agents that runs the development
 | Nov 19–25 | betting app: settlement, server backups, room pace, auctions and group choices | 25 / 24 | 128 | 127 |
 | Nov 26 – Dec 8 | the pipeline moved to a new Claude account following its own disaster plan | ≈ 15 / — | — | — |
 | Dec 9–15 | betting app: new screens; poker: first variant-builder tasks | 6 / 6 | 217 | 51 |
+| Dec 16–22 | the biggest week: the poker variant builder and tournaments, five mini-games, the Telegram bot, receipts in the finance app, "Ask AI" | 122 / 121 | 144 | 479 |
 
-**What retro, analyst and consultant found:** 72 permission denials in week one dropped to 0–3 a week after the retro rewrote the executor's instructions · 8 runs without a PR traced to one space in a YAML expression — the retro added `actionlint` and proved it red on the old bug · tasks were bigger than their estimates two weeks running — the specifier now checks estimates against the last merged PR on the same files, and misses fell from 9 of 35 to 2 of 30 · the analyst found that a fast double tap saved a finance entry twice; the fix later moved into the shared core · five loopholes in the betting app's money rules were found and closed before any settlement code was written · the consultant noticed that "check on your phone" in reviews was a caveat, not a check — in the two largest apps the executor now attaches screenshots at several widths to its PRs.
+Since Dec 22 the agents run on Opus 5.6 and the estimate dropped: a regular task is $1.32 by median, a large one $2.69, a review $0.50. That is a one-day sample of 39 PRs and the cause is not established; over the four weeks before, the medians were $2.80 and $4.11. Another 107 PRs were merged on Dec 23–24 and will appear in the Dec 30 retro report.
+
+**What retro, analyst and consultant found:** 72 permission denials in week one dropped to 0–3 a week after the retro rewrote the executor's instructions · tasks were bigger than their estimates two weeks running — the specifier now checks estimates against the last merged PR on the same files, and misses fell from 9 of 35 to 2 of 30 · the analyst found that a fast double tap saved a finance entry twice; the fix later moved into the shared core · five loopholes in the betting app's money rules were found and closed before any settlement code was written · the consultant noticed that "check on your phone" in reviews was a caveat, not a check — in the two largest apps the executor now attaches screenshots at several widths to its PRs · the browser run on every PR took 5 min 40 s; split into parallel parts it takes 1 min 47 s on GitHub in the car-log app, with the other apps to follow.
 
 Agent instructions and workflows are open: [Skills_Claude](https://github.com/goigolden88/Skills_Claude).
 
