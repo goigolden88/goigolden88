@@ -2,7 +2,7 @@
 
 [English version](#ai-agent-pipeline-that-runs-software-development) · [Что построено](#что-построено-конвейером) · [Как устроен](#как-устроен-штаб) · [На чём держится доверие](#на-чём-держится-доверие) · [Цифры по неделям](#работа-конвейера-по-неделям) · [Беру заказы](#беру-заказы)
 
-Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Коммерческого опыта разработки у меня нет, код не читаю — правильность доказывается поведением: тестами, прогоном в браузере, проверкой другим агентом и приёмкой. Правило одно: **чем выше цена ошибки, тем меньше автономии у агента**.
+Строю и веду **«Штаб»** — конвейер агентов Claude, который ведёт цикл разработки: задача текстом → агент-исполнитель пишет код и открывает PR → автопроверки → агент-ревьюер даёт вердикт → я сливаю с телефона. Правильность доказывается поведением: тестами, прогоном в браузере, проверкой другим агентом и приёмкой. Правило одно: **чем выше цена ошибки, тем меньше автономии у агента**.
 
 | 9 приложений и бот | 600+ слитых PR агентов | ≈ 2,7 $ | 256 решений |
 |:---:|:---:|:---:|:---:|
@@ -127,7 +127,7 @@ flowchart LR
 
 ## На чём держится доверие
 
-Я — владелец, сессия «Штаба» — заместитель, агенты — отделы. Код я не прочту, поэтому одну работу смотрят несколько независимых агентов.
+Я — владелец, сессия «Штаба» — заместитель, агенты — отделы. Одну работу смотрят несколько независимых агентов.
 
 - **Проверка другим агентом.** Изменения общего ядра, синхронизации и данных до слияния проверяет агент, который не видел доводов автора. Экран «Заголовок»: тесты автора зелёные — проверка нашла десять дефектов; исправлены и перепроверены. Фильтр личного в общем файле итогов пропускал 14 проверочных слов из 14. В починках синхронизации — расхождение двух устройств и «Вернуть», которое задваивало деньги. Всё до слияния.
 - **Приёмка как пользователь.** Проба на одном приложении нашла, что «Назад» посреди ввода молча стирает набранное, — и так во всех шести, 94 формы; исправление слито в ядро, приложения подтягиваются. Первый полный запуск нашёл молчащую синхронизацию: запись не уходит на сервер, если связь вернулась быстрее чем за минуту, — тесты этого не видели. В «Фишках» исправлено в тот же день, в ядре семьи — в работе. В расчётах трёх приложений ошибок не нашёл: суммы пересчитаны отдельно и сошлись.
@@ -135,7 +135,7 @@ flowchart LR
 - **Ретро правит инструкции** агентов по ошибкам недели — примеры [ниже](#что-находили-ретро-аналитик-и-консультант).
 - **Данные и деньги автомату не отдаются.** Сейчас все PR сливаю я. Автослияние задумано узким — тексты, вид, новые тесты, документы; данные, деньги, ядро, серверы и сам конвейер — никогда. Пока работает «тень»: скрипт в каждом вердикте пишет, слил бы он сам или нет. На истории вышел 1 PR из 190 — включать слияние рано.
 
-**Чего нет и где слабо.** Автослияние, диспетчер мелких хвостов и подбор модели под задачу — задуманы, не построены. Приёмщик не видит настоящий телефон, iPhone, уведомления и живую синхронизацию — это проверяю я. Проверку другим агентом сверх обычного ревью запускает сессия на важных изменениях, не на каждом PR. Код глазами не читает никто: со временем он может начать буксовать — следит ретро, гарантии нет.
+**Чего нет и где слабо.** Автослияние, диспетчер мелких хвостов и подбор модели под задачу — задуманы, не построены. Приёмщик не видит настоящий телефон, iPhone, уведомления и живую синхронизацию — это проверяю я. Проверку другим агентом сверх обычного ревью запускает сессия на важных изменениях, не на каждом PR. Код построчно проверяют агенты, а не человек: со временем он может начать буксовать — следит ретро, гарантии нет.
 
 ## Работа конвейера по неделям
 
@@ -180,7 +180,7 @@ flowchart LR
 
 # AI agent pipeline that runs software development
 
-I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. I have no commercial development background and I don't read the code, so correctness has to be shown by behaviour: tests, a browser run, a second agent's check and acceptance testing. One rule sits above the rest: **the more a mistake would cost, the less autonomy the agent gets**.
+I build and run **Shtab**, a pipeline of Claude agents that runs the development cycle: a task in plain text → an executor agent writes code and opens a PR → automated checks → a reviewer agent gives a verdict → I merge from my phone. Correctness has to be shown by behaviour: tests, a browser run, a second agent's check and acceptance testing. One rule sits above the rest: **the more a mistake would cost, the less autonomy the agent gets**.
 
 **Numbers (Dec 25, 2026):** 9 apps and a bot on the pipeline, two apps with a server · 600+ merged agent PRs since Oct 1 · a large task is about $2.7 by median · 256 recorded decisions, each with its "why".
 
@@ -206,7 +206,7 @@ I build and run **Shtab**, a pipeline of Claude agents that runs the development
 - **Audit.** On Dec 23 agents went through the seven family repos and reported about 90 issues; in two days 89 tasks were closed and 107 PRs merged. Right after that, an edit that could overwrite another record was found in the finance app; the fix is first in the queue.
 - **Data and money are not left to automation.** Today I merge every PR. Auto-merge is planned to be narrow (texts, looks, new tests, docs) and never for data, money, the core, servers or the pipeline itself. For now it runs as a "shadow": in each verdict a script says whether it would have merged. On past PRs that was 1 of 190, so it is too early to switch it on.
 
-**What is missing or weak:** auto-merge, a dispatcher for small leftovers and per-task model selection are planned, not built. The acceptance tester cannot see a real phone, an iPhone, notifications or live sync; I check those. The second-agent check on top of the regular review is started by a session for important changes, not for every PR. Nobody reads the code by eye; over time it may start to drag. The retro watches for that, but there is no guarantee.
+**What is missing or weak:** auto-merge, a dispatcher for small leftovers and per-task model selection are planned, not built. The acceptance tester cannot see a real phone, an iPhone, notifications or live sync; I check those. The second-agent check on top of the regular review is started by a session for important changes, not for every PR. The code is reviewed line by line by agents, not by a person; over time it may start to drag. The retro watches for that, but there is no guarantee.
 
 **Week by week** (from retro reports; $ = executor `total_cost_usd`):
 
