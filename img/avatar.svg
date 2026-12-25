@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Золотая рыбка — облачко сообщения">
+<rect width="1024" height="1024" fill="#0e4463"/>
+<g transform="translate(44 6) scale(.94)">
+<path d="M392 512C300 470 236 330 128 318C96 314 84 344 100 372C140 442 156 470 156 512C156 554 140 582 100 652C84 680 96 710 128 706C236 694 300 554 392 512z" fill="#d98a0b"/>
+<path d="M596 214C770 214 896 344 896 508C896 672 770 800 596 800C574 800 552 798 530 794C492 846 436 880 372 888C350 890 342 868 358 852C390 820 404 780 402 742C334 690 296 606 296 508C296 344 422 214 596 214z" fill="#f7b52c"/>
+<path d="M470 392C520 460 520 560 470 628" fill="none" stroke="#d98a0b" stroke-width="40" stroke-linecap="round"/>
+<circle cx="700" cy="436" r="84" fill="#fff"/><circle cx="722" cy="436" r="50" fill="#0b2c40"/>
+<path d="M700 640C746 652 792 638 824 600" fill="none" stroke="#0b2c40" stroke-width="32" stroke-linecap="round"/>
+</g>
+</svg>
